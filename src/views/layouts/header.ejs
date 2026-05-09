@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || 'Deadline Tracker' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-100 text-gray-900">
+  <header class="bg-white border-b">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <a href="<%= currentUser ? '/' : '/login' %>" class="text-2xl font-bold">Deadline Tracker</a>
+
+      <% if (currentUser) { %>
+        <div class="flex flex-col gap-3 md:flex-row md:items-center">
+          <nav class="flex flex-wrap gap-2 text-sm">
+            <a class="px-3 py-2 rounded bg-gray-900 text-white" href="/">Trang chủ</a>
+            <a class="px-3 py-2 rounded border bg-white" href="/deadlines/new">Thêm deadline</a>
+            <a class="px-3 py-2 rounded border bg-white" href="/about">Giới thiệu</a>
+            <a class="px-3 py-2 rounded border bg-white" href="/api/deadlines" target="_blank">API JSON</a>
+          </nav>
+
+          <div class="flex items-center gap-2 text-sm">
+            <span>Xin chào, <strong><%= currentUser.full_name %></strong></span>
+            <form method="POST" action="/logout">
+              <button class="px-3 py-2 rounded border text-red-600" type="submit">Đăng xuất</button>
+            </form>
+          </div>
+        </div>
+      <% } else { %>
+        <nav class="flex gap-2 text-sm">
+          <a class="px-3 py-2 rounded bg-gray-900 text-white" href="/login">Đăng nhập</a>
+          <a class="px-3 py-2 rounded border bg-white" href="/register">Đăng ký</a>
+          <a class="px-3 py-2 rounded border bg-white" href="/about">Giới thiệu</a>
+        </nav>
+      <% } %>
+    </div>
+  </header>

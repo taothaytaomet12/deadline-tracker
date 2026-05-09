@@ -1,0 +1,45 @@
+<%- include('../layouts/header', { title }) %>
+
+<main class="max-w-4xl mx-auto px-4 py-8">
+  <section class="bg-white border rounded-lg p-6">
+    <h1 class="text-3xl font-bold">Đăng ký</h1>
+    <p class="mt-2 text-gray-600">Tạo tài khoản mới để sử dụng hệ thống.</p>
+
+    <% if (errorMessage) { %>
+      <div class="mt-4 border border-red-300 bg-red-50 text-red-700 rounded p-3">
+        <%= errorMessage %>
+      </div>
+    <% } %>
+
+    <form method="POST" action="/register" class="mt-5 space-y-4">
+      <div>
+        <label class="block font-semibold mb-1">Họ và tên</label>
+        <input class="w-full border rounded px-3 py-2" name="full_name" value="<%= formData.full_name %>" required>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Email</label>
+        <input class="w-full border rounded px-3 py-2" type="email" name="email" value="<%= formData.email %>" required>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Mật khẩu</label>
+        <input class="w-full border rounded px-3 py-2" type="password" name="password" required>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Xác nhận mật khẩu</label>
+        <input class="w-full border rounded px-3 py-2" type="password" name="confirm_password" required>
+      </div>
+
+      <button class="px-4 py-2 rounded bg-gray-900 text-white" type="submit">Tạo tài khoản</button>
+    </form>
+
+    <p class="mt-4 text-sm">
+      Đã có tài khoản?
+      <a class="font-semibold underline" href="/login">Đăng nhập</a>
+    </p>
+  </section>
+</main>
+
+<%- include('../layouts/footer') %>

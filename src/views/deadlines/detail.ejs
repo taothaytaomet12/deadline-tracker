@@ -1,0 +1,51 @@
+<%- include('../layouts/header', { title }) %>
+
+<main class="max-w-4xl mx-auto px-4 py-8">
+  <section class="bg-white border rounded-lg p-6">
+    <h1 class="text-3xl font-bold"><%= deadline.title %></h1>
+    <p class="mt-2 text-gray-600"><%= deadline.description || 'Chưa có mô tả.' %></p>
+
+    <div class="mt-5 grid md:grid-cols-2 gap-4">
+      <p class="border rounded p-3"><strong>Hạn chót:</strong> <%= deadline.dueDateLabel %></p>
+      <p class="border rounded p-3"><strong>Tiến độ:</strong> <%= deadline.progressMeta.label %></p>
+      <p class="border rounded p-3"><strong>Ưu tiên:</strong> <%= deadline.priorityMeta.label %></p>
+      <p class="border rounded p-3"><strong>Trạng thái:</strong> <%= deadline.statusMeta.label %></p>
+    </div>
+
+    <div class="mt-5 flex flex-wrap gap-2">
+      <a class="px-4 py-2 rounded bg-gray-900 text-white" href="/deadlines/<%= deadline.id %>/edit">Chỉnh sửa</a>
+      <a class="px-4 py-2 rounded border" href="/api/deadlines/<%= deadline.id %>" target="_blank">Xem JSON</a>
+      <button id="deleteBtn" class="px-4 py-2 rounded border text-red-600">Xóa</button>
+      <a class="px-4 py-2 rounded border" href="/">Quay lại</a>
+    </div>
+  </section>
+
+  <section class="bg-white border rounded-lg p-6 mt-6">
+    <h2 class="text-xl font-bold">API liên quan</h2>
+    <div class="mt-3 text-sm space-y-1">
+      <p><strong>GET</strong> /api/deadlines/<%= deadline.id %></p>
+      <p><strong>PUT</strong> /api/deadlines/<%= deadline.id %></p>
+      <p><strong>DELETE</strong> /api/deadlines/<%= deadline.id %></p>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.getElementById('deleteBtn').addEventListener('click', async () => {
+    if (!confirm('Bạn có chắc muốn xóa deadline này?')) return;
+
+    const response = await fetch('/api/deadlines/<%= deadline.id %>', {
+      method: 'DELETE'
+    });
+
+    if (!response.ok) {
+      const data = await response.json();
+      alert(data.message || 'Xóa thất bại');
+      return;
+    }
+
+    window.location.href = '/';
+  });
+</script>
+
+<%- include('../layouts/footer') %>

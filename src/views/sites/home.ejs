@@ -1,0 +1,138 @@
+<%- include('../layouts/header', { title }) %>
+
+<main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+  <section class="bg-white border rounded-lg p-6">
+    <h1 class="text-3xl font-bold">Quản lý deadline</h1>
+    <p class="mt-2 text-gray-600">Theo dõi công việc theo hạn chót, mức độ ưu tiên và trạng thái.</p>
+    <div class="mt-4 flex gap-2">
+      <a href="/deadlines/new" class="px-4 py-2 rounded bg-gray-900 text-white">Thêm deadline</a>
+      <a href="/api/deadlines" target="_blank" class="px-4 py-2 rounded border">Xem API JSON</a>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-2 md:grid-cols-5 gap-3">
+    <div class="bg-white border rounded-lg p-4">
+      <p class="text-sm text-gray-500">Tổng</p>
+      <p class="text-2xl font-bold"><%= summary.total %></p>
+    </div>
+    <div class="bg-white border rounded-lg p-4">
+      <p class="text-sm text-gray-500">Chờ xử lý</p>
+      <p class="text-2xl font-bold"><%= summary.pending %></p>
+    </div>
+    <div class="bg-white border rounded-lg p-4">
+      <p class="text-sm text-gray-500">Đang làm</p>
+      <p class="text-2xl font-bold"><%= summary.in_progress %></p>
+    </div>
+    <div class="bg-white border rounded-lg p-4">
+      <p class="text-sm text-gray-500">Hoàn thành</p>
+      <p class="text-2xl font-bold"><%= summary.completed %></p>
+    </div>
+    <div class="bg-white border rounded-lg p-4">
+      <p class="text-sm text-gray-500">Quá hạn</p>
+      <p class="text-2xl font-bold text-red-600"><%= summary.overdue %></p>
+    </div>
+  </section>
+
+  <section class="bg-white border rounded-lg p-6">
+    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <h2 class="text-2xl font-bold">Danh sách deadline</h2>
+      <a href="/deadlines/new" class="px-4 py-2 rounded bg-gray-900 text-white text-sm">Thêm mới</a>
+    </div>
+
+    <form method="GET" action="/" class="grid md:grid-cols-4 gap-3 mt-4">
+      <input class="border rounded px-3 py-2" name="q" value="<%= filters.q %>" placeholder="Tìm kiếm...">
+
+      <select class="border rounded px-3 py-2" name="status">
+        <option value="">Tất cả trạng thái</option>
+        <option value="pending" <%= filters.status === 'pending' ? 'selected' : '' %>>Chờ xử lý</option>
+        <option value="in_progress" <%= filters.status === 'in_progress' ? 'selected' : '' %>>Đang làm</option>
+        <option value="completed" <%= filters.status === 'completed' ? 'selected' : '' %>>Hoàn thành</option>
+      </select>
+
+      <select class="border rounded px-3 py-2" name="priority">
+        <option value="">Tất cả ưu tiên</option>
+        <option value="high" <%= filters.priority === 'high' ? 'selected' : '' %>>Cao</option>
+        <option value="medium" <%= filters.priority === 'medium' ? 'selected' : '' %>>Trung bình</option>
+        <option value="low" <%= filters.priority === 'low' ? 'selected' : '' %>>Thấp</option>
+      </select>
+
+      <div class="flex gap-2">
+        <button class="px-4 py-2 rounded bg-gray-900 text-white">Lọc</button>
+        <a class="px-4 py-2 rounded border" href="/">Đặt lại</a>
+      </div>
+    </form>
+
+    <div class="mt-5 overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="bg-gray-100 text-left">
+            <th class="border px-3 py-2">Tiêu đề</th>
+            <th class="border px-3 py-2">Hạn chót</th>
+            <th class="border px-3 py-2">Ưu tiên</th>
+            <th class="border px-3 py-2">Trạng thái</th>
+            <th class="border px-3 py-2">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!deadlines.length) { %>
+            <tr>
+              <td class="border px-3 py-4 text-center text-gray-500" colspan="5">Chưa có deadline nào.</td>
+            </tr>
+          <% } %>
+
+          <% deadlines.forEach(item => { %>
+            <tr>
+              <td class="border px-3 py-2">
+                <p class="font-semibold"><%= item.title %></p>
+                <p class="text-gray-500"><%= item.description || 'Không có mô tả' %></p>
+              </td>
+              <td class="border px-3 py-2"><%= item.dueDateLabel %></td>
+              <td class="border px-3 py-2"><%= item.priorityMeta.label %></td>
+              <td class="border px-3 py-2"><%= item.statusMeta.label %></td>
+              <td class="border px-3 py-2">
+                <div class="flex flex-wrap gap-2">
+                  <a class="px-2 py-1 rounded border" href="/deadlines/<%= item.id %>">Xem</a>
+                  <a class="px-2 py-1 rounded border" href="/deadlines/<%= item.id %>/edit">Sửa</a>
+                  <button class="delete-btn px-2 py-1 rounded border text-red-600" data-id="<%= item.id %>">Xóa</button>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bg-white border rounded-lg p-6">
+    <h2 class="text-xl font-bold">API dùng trong Postman</h2>
+    <div class="mt-3 grid md:grid-cols-5 gap-2 text-sm">
+      <p><strong>GET</strong> /api/deadlines</p>
+      <p><strong>GET</strong> /api/deadlines/:id</p>
+      <p><strong>POST</strong> /api/deadlines</p>
+      <p><strong>PUT</strong> /api/deadlines/:id</p>
+      <p><strong>DELETE</strong> /api/deadlines/:id</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll('.delete-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      if (!confirm('Bạn có chắc muốn xóa deadline này?')) return;
+
+      const response = await fetch(`/api/deadlines/${button.dataset.id}`, {
+        method: 'DELETE'
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        alert(data.message || 'Xóa thất bại');
+        return;
+      }
+
+      window.location.reload();
+    });
+  });
+</script>
+
+<%- include('../layouts/footer') %>

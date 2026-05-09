@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "full_name": "Demo User",
+    "email": "demo@example.com",
+    "password_hash": "3371bd75181e98f30eef75b3230e2474:bd3eab20794049c71fd586a0a96ddf0b4fb333dcf1ff62ee7adc917d1b9d75424e016535f7e32e791b9a930c459a86eb7e7fccc8b86e42666584a673c4795c87",
+    "created_at": "2026-04-20T18:28:59.314Z",
+    "updated_at": "2026-04-20T18:28:59.314Z"
+  }
+]
